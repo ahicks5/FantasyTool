@@ -123,3 +123,67 @@ The numbers in this document, and the ones `tests/test_evaluate.py` asserts, are
 graded-at-the-time column; the recorded fixtures preserve the projections as they stood. Do
 not refresh `docs/backtest_week1.json` by re-running it — that overwrites a measurement with a
 worse one.
+
+<!-- weekly:2026:13 -->
+## Week 13 — graded 2026-12-09
+
+Produced by `uv run python scripts/weekly.py grade`. Raw numbers in `docs/backtest_week13.json` and `docs/backtest_moves_2026.json`.
+
+### Lineup advice
+
+```
+projections: live API (may have been revised after the games)
+
+PROJECTIONS  week 13: n=405 mean err -0.05 MAE 3.33
+  margin   <1.5:  52.3% right  (n=1429)
+  margin  1.5-4:  63.0% right  (n=1208)
+  margin    4-8:  68.9% right  (n=1100)
+  margin     >8:  85.3% right  (n=470)
+  The Megalabowl                      12 teams  +1.60 pts/team
+  Special Teams Dynasty League        12 teams  +2.45 pts/team
+  Chopped Koopa troopas                4 teams  -0.15 pts/team
+  D201: History of a Decade of Dynas  14 teams  +4.94 pts/team
+  Fantasy Kings                       10 teams  +8.74 pts/team
+  Randoms Dynasty League               8 teams  +23.65 pts/team
+
+DECISIONS  week 13: 60 teams in 6 leagues (8 abandoned, excluded)
+  manager avg 112.30  ->  Edge avg 118.86   (+6.56 pts/team)
+  Edge >= manager: 95%   better: 45%   worse: 5%
+  captured 32% of the points managers left on the bench
+  start/sit calls Edge actually made:
+    Lock        97.0% right   +9.66 pts/call  (n=33)
+    Lean        60.0% right   +4.99 pts/call  (n=15)
+
+wrote docs/backtest_week13.json
+```
+
+### Waivers, FAAB and trades
+
+```
+replaying 6 leagues, decision weeks 13-13
+  megalabowl               weeks 13-13: 12 claims, 0 holds, 19 priced bids, 0 trade sides
+  standard_ppr             weeks 13-13: 10 claims, 2 holds, 0 priced bids, 2 trade sides
+  superflex                weeks 13-13: 10 claims, 0 holds, 8 priced bids, 0 trade sides
+  multiflex_te_premium     weeks 13-13: 9 claims, 5 holds, 0 priced bids, 0 trade sides
+  wrrb_flex                weeks 13-13: 10 claims, 0 holds, 0 priced bids, 0 trade sides
+  idp                      weeks 13-13: 10 claims, 0 holds, 0 priced bids, 0 trade sides
+
+WAIVERS  61 claims in 6 leagues
+  our claim was worth +1.71 pts/week to the best lineup; 70% helped at all
+  head to head on 29 weeks where the manager also moved: manager +1.05 -> Edge +1.71 (52% of the time we picked better)
+
+HOLDS  7 weeks we said sit tight
+  against hindsight, the best add on the wire would have been worth +1.47 pts/week (43% of holds had nothing better available at all)
+  on 1 of them the manager moved anyway: their move was worth +0.00 pts/week, so holding was the better call 100% of the time
+
+FAAB  27 bids against the price the market really paid
+  we bid 4.4% of budget on average, the winner paid 1.0%; our bid would have won 89% (overpaying by 4.2% of budget when it did)
+    megalabowl             n= 19  budget $100   we bid    3.5  market    1.4  won 84%
+    superflex              n=  8  budget $200   we bid   13.0  market    0.0  won 100%
+
+TRADES  2 sides of real trades, 1 where we called a winner
+  the side we said would gain actually gained 0% of the time
+  average real effect of a trade on a side: +0.01 pts/week
+
+wrote docs/backtest_moves_2026.json
+```
