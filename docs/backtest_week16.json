@@ -1,0 +1,54 @@
+{
+ "week": 16,
+ "season": 2026,
+ "projections": {
+  "n": 455,
+  "mae": 3.26,
+  "buckets": {
+   "<1.5": {
+    "hit_rate": 0.523,
+    "n": 1772
+   },
+   "1.5-4": {
+    "hit_rate": 0.614,
+    "n": 1874
+   },
+   "4-8": {
+    "hit_rate": 0.685,
+    "n": 1407
+   },
+   ">8": {
+    "hit_rate": 0.827,
+    "n": 520
+   }
+  }
+ },
+ "decisions": {
+  "season": 2026,
+  "week": 16,
+  "leagues": 6,
+  "teams": 57,
+  "skipped": 11,
+  "manager_avg": 110.14,
+  "edge_avg": 120.13,
+  "avg_gain": 9.99,
+  "beat_or_tied": 0.842,
+  "beat": 0.544,
+  "hurt": 0.158,
+  "gap_captured": 0.335,
+  "confidence": {
+   "Lock": {
+    "n": 53,
+    "right": 46,
+    "hit_rate": 0.868,
+    "avg_points": 9.24
+   },
+   "Lean": {
+    "n": 28,
+    "right": 18,
+    "hit_rate": 0.643,
+    "avg_points": 2.85
+   }
+  }
+ }
+}
